@@ -62,16 +62,22 @@ streamlit run car_rental_ui.py
 ```
 Open the browser page shown by Streamlit to manage fleet, customers, and rentals in a modern UI.
 
-### Deploy to Heroku / Railway / Render
-1. Initialize a Git repo and push the project.
-2. Make sure `requirements.txt`, `Procfile`, and `.gitignore` are included.
-3. Deploy with your provider.
-4. The app will run as:
+### Deploy to Render
+1. Initialize a Git repo and push the project to your Render-connected repository.
+2. Create a new **Web Service** in Render.
+3. Use `Python` as the environment.
+4. Set the build command to:
    ```bash
-   web: streamlit run car_rental_ui.py --server.port=$PORT --server.address=0.0.0.0
+   pip install -r requirements.txt
    ```
+5. Set the start command to:
+   ```bash
+   streamlit run car_rental_ui.py --server.port=$PORT --server.address=0.0.0.0
+   ```
+6. Optional: add an environment variable in Render:
+   - `STREAMLIT_SERVER_HEADLESS=true`
 
-> Note: this app uses local SQLite storage (`car_rental.db`). For production deployments, bind a writable persistent volume or migrate to a server-based database.
+> Note: this app uses local SQLite storage (`car_rental.db`). Render provides writable disk space per instance, but that data is not shared across instances. For stable production usage, migrate to a managed database.
 
 ## 4) What to demo (quick script)
 1. **List available cars** (initially blank).
