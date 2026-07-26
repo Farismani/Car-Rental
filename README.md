@@ -62,22 +62,22 @@ streamlit run car_rental_ui.py
 ```
 Open the browser page shown by Streamlit to manage fleet, customers, and rentals in a modern UI.
 
-### Deploy to Render
-1. Initialize a Git repo and push the project to your Render-connected repository.
-2. Create a new **Web Service** in Render.
-3. Use `Python` as the environment.
-4. Set the build command to:
-   ```bash
-   pip install -r requirements.txt
+### Deploy to Streamlit Community Cloud (free)
+1. Push your repo to GitHub.
+2. Go to `https://share.streamlit.io` and sign in with GitHub.
+3. Create a new app and connect to your repository.
+4. Set the branch to `main` (or your current branch).
+5. Set the main file path to:
+   ```text
+   car_rental_ui.py
    ```
-5. Set the start command to:
-   ```bash
-   streamlit run car_rental_ui.py --server.port=$PORT --server.address=0.0.0.0
-   ```
-6. Optional: add an environment variable in Render:
-   - `STREAMLIT_SERVER_HEADLESS=true`
 
-> Note: this app uses local SQLite storage (`car_rental.db`). Render provides writable disk space per instance, but that data is not shared across instances. For stable production usage, migrate to a managed database.
+> Streamlit Community Cloud is free for public apps and is the easiest way to deploy this Streamlit dashboard.
+
+### Local SQLite note
+- This app uses local SQLite storage (`car_rental.db`).
+- The database file is created on the instance, so data may not persist across redeploys or different instances.
+- For production or shared use, migrate to a managed database later.
 
 ## 4) What to demo (quick script)
 1. **List available cars** (initially blank).
@@ -114,3 +114,5 @@ Open the browser page shown by Streamlit to manage fleet, customers, and rentals
 - Dates are ISO strings `YYYY-MM-DD`. Cost is computed from days × daily_rate.
 
 Enjoy hacking!
+
+Deployed Link: https://car-rental-nxcw6wtgz2agbbbij9dun8.streamlit.app/
